@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[top=2cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage[table]{xcolor}
+\usepackage{helvet}
+\usepackage{tikz}
+\usepackage{fontawesome5}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{calc}
+\usepackage{eso-pic}
+\usepackage{ifthen}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+% === PALETA DE COLORES CORPORATIVA QUANTIS ===
+\definecolor{quantisnavy}{RGB}{25, 35, 65}      % Azul marino
+\definecolor{quantiscream}{RGB}{245, 242, 235} % Fondo crema
+\definecolor{darkgray}{RGB}{45, 45, 45}        
+\definecolor{medgray}{RGB}{100, 100, 100}     
+\definecolor{lightgray}{RGB}{248, 248, 248}    
+\definecolor{alertred}{RGB}{178, 34, 34}       
+\definecolor{successgreen}{RGB}{34, 139, 34}   
+\definecolor{warningorange}{RGB}{255, 140, 0}  
+
+% === HIPERVÍNCULOS ===
+\hypersetup{
+    colorlinks=true,
+    linkcolor=quantisnavy,
+    urlcolor=quantisnavy,
+    pdftitle={Propuesta Quantis Engine - Vaca Fria},
+    pdfauthor={Quantis Consulting}
+}
+
+% === ENCABEZADO Y PIE DE PÁGINA ===
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\textcolor{medgray}{\small Quantis Consulting | DI 0012/26 | Confidencial}}
+\fancyfoot[C]{\textcolor{medgray}{\small Página \thepage\ de \pageref{LastPage}}}
+
+% === FORMATO DE TÍTULOS ===
+\titleformat{\section}
+    {\Large\bfseries\color{quantisnavy}\uppercase}
+    {\thesection}{1em}{}
+    [\vspace{-0.5em}\textcolor{quantisnavy!60}{\rule{\linewidth}{1.5pt}}]
+
+\titleformat{\subsection}
+    {\large\bfseries\color{quantisnavy!80}}
+    {\thesubsection}{0.5em}{}
+
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\color{darkgray}}
+    {\thesubsubsection}{0.5em}{}
+
+% === ESPACIADO ===
+\setlength{\parskip}{0.8em}
+\setlength{\parindent}{0pt}
+
+% === LISTAS PERSONALIZADAS ===
+\setlist[itemize]{
+    leftmargin=1.5em,
+    label={\textcolor{quantisnavy}{\faAngleRight}},
+    itemsep=0.3em,
+    parsep=0.2em
+}
+
+% === CAJAS DE DESTACADO ===
+\newenvironment{highlightbox}[1][quantisnavy]{
+    \begin{tikzpicture}
+    \node[inner sep=12pt, fill=quantiscream, rounded corners=3pt, text width=\linewidth-24pt, draw=#1!30, line width=0.5pt] \bgroup
+    \color{darkgray}
+}{
+    \egroup;
+    \end{tikzpicture}
+    \vspace{0.5em}
+}
+
+\newenvironment{alertbox}{
+    \begin{tikzpicture}
+    \node[inner sep=12pt, fill=alertred!5, draw=alertred, line width=1pt, rounded corners=3pt, text width=\linewidth-24pt] \bgroup
+    \color{alertred}
+}{
+    \egroup;
+    \end{tikzpicture}
+    \vspace{0.5em}
+}
+
+\newenvironment{successbox}{
+    \begin{tikzpicture}
+    \node[inner sep=12pt, fill=successgreen!5, draw=successgreen, line width=1pt, rounded corners=3pt, text width=\linewidth-24pt] \bgroup
+    \color{successgreen!80!black}
+}{
+    \egroup;
+    \end{tikzpicture}
+    \vspace{0.5em}
+}
+
+% === MARCA DE AGUA ===
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox(0,0)[c]{
+            \rotatebox{45}{
+                \textcolor{quantiscream!50}{\fontsize{60}{60}\selectfont\textbf{CONFIDENCIAL}}
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% ============================================
+% PORTADA
+% ============================================
+\thispagestyle{empty}
+
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[quantiscream] (current page.north west) rectangle ([yshift=-4cm]current page.north east);
+    \draw[quantisnavy, line width=3pt] ([yshift=-4cm]current page.north west) -- ([yshift=-4cm]current page.north east);
+    
+    \node[anchor=north east, xshift=-2cm, yshift=-0.5cm] at (current page.north east) {
+        \includegraphics[width=4cm]{Quantis - 1.png}
+    };
+
+    \node[anchor=north west, xshift=2.5cm, yshift=-1.5cm] at (current page.north west) {
+        \begin{minipage}{8cm}
+            \textcolor{quantisnavy}{\small\textbf{DOCUMENTO INTERNO}}\\
+            \textcolor{medgray}{DI 0012/26}\\
+            \textcolor{medgray}{Clasificación: Privado}
+        \end{minipage}
+    };
+    
+    \fill[quantisnavy] (current page.south west) rectangle ([yshift=1.2cm]current page.south east);
+\end{tikzpicture}
+
+\vspace*{5cm}
+
+\begin{center}
+    {\Huge\bfseries\color{quantisnavy} DOCUMENTO DE ANÁLISIS}\\[0.3cm]
+    {\Huge\bfseries\color{quantisnavy} Y PROPUESTA OPERATIVA}\\[1cm]
+    {\LARGE\color{quantisnavy!80} Software de Gestión \& Business Intelligence}\\[1.5cm]
+    
+    \begin{tikzpicture}
+        \draw[quantisnavy!60, line width=2pt] (-5,0) -- (5,0);
+    \end{tikzpicture}\\[1.5cm]
+    
+    {\Large\color{darkgray} 
+    \textbf{Cliente:} Vaca Fría S.R.L.}\\[0.3cm]
+    {\large\color{medgray} 
+    Sector: Restaurantes / Fast Food Gourmet}\\[2cm]
+    
+    \begin{tabular}{rl}
+        \textcolor{medgray}{Código:} & \textbf{DI 0012/26} \\
+        \textcolor{medgray}{Fecha:} & \textbf{04 de marzo de 2026} \\
+        \textcolor{medgray}{Vigencia:} & \textbf{15 días} \\
+        \textcolor{medgray}{Versión:} & \textbf{1.0} \\
+    \end{tabular}
+\end{center}
+
+\vfill
+
+\begin{center}
+    \textcolor{medgray}{\small Documento Confidencial - Elaborado por Quantis Consulting S.R.L.}
+\end{center}
+
+\newpage
+
+% ============================================
+% CONTEXTO: EL PROBLEMA SAI
+% ============================================
+\section{Diagnóstico: Sistema Actual vs. Quantis Engine}
+
+\subsection{Análisis Comparativo de Arquitecturas}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{>{ \raggedright\arraybackslash }p{3cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.5cm}}
+\toprule
+\rowcolor{quantisnavy}
+\textcolor{white}{\textbf{Dimensión}} & \textcolor{white}{\textbf{Sistema Actual (SAI)}} & \textcolor{white}{\textbf{Quantis Engine}} \\
+\midrule
+\textbf{Extracción de Datos} & 
+\textcolor{alertred}{\faTimes}\ Proceso manual, exportaciones pesadas, 30+ min por reporte & 
+\textcolor{successgreen}{\faCheck}\ Dashboards 24/7, acceso inmediato, 40+ KPIs en tiempo real \\
+\midrule
+\rowcolor{quantiscream}
+\textbf{Conectividad} & 
+\textcolor{alertred}{\faTimes}\ Arquitectura cerrada, latencia en picos de demanda, caídas frecuentes & 
+\textcolor{successgreen}{\faCheck}\ Cloud nativo, 99.9\% uptime, escalado automático en horas pico \\
+\midrule
+\textbf{Trazabilidad} & 
+\textcolor{alertred}{\faTimes}\ Detección reactiva de mermas, 24-48h para identificar origen & 
+\textcolor{successgreen}{\faCheck}\ Alertas instantáneas vía WhatsApp, detección predictiva de anomalías \\
+\midrule
+\rowcolor{quantiscream}
+\textbf{Usabilidad} & 
+\textcolor{alertred}{\faTimes}\ Interfaz anticuada, 5+ pasos para tareas simples, curva de aprendizaje alta & 
+\textcolor{successgreen}{\faCheck}\ UX moderna, flujos optimizados, asistente IA integrado \\
+\midrule
+\textbf{Integración} & 
+\textcolor{alertred}{\faTimes}\ Módulos aislados, duplicidad de datos entre sucursales & 
+\textcolor{successgreen}{\faCheck}\ ERP unificado, sincronización multi-sucursal en milisegundos \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Costo de Oportunidad del Sistema Heredado}
+
+\begin{alertbox}
+\textbf{Pérdidas estimadas mensuales con SAI:}
+\begin{itemize}[label={\textcolor{alertred}{\faExclamationTriangle}}]
+    \item \textbf{Mermas no detectadas:} 3-5\% de inventario por falta de control de gramaje en tiempo real
+    \item \textbf{Tiempo de gerencia:} 40 horas/mes en consolidación manual de reportes de 4+ sucursales
+    \item \textbf{Oportunidades perdidas:} Sin datos en tiempo real, imposible ajustar menús/precios ante variaciones de demanda
+    \item \textbf{Errores de caja:} Descuadres detectados con 24-48h de retraso, dificultando la recuperación
+\end{itemize}
+\end{alertbox}
+
+% ============================================
+% SOLUCIÓN QUANTIS ENGINE
+% ============================================
+\section{Solución Estructural: Quantis Engine}
+
+\subsection{Arquitectura de Reemplazo}
+
+Transición desde el ecosistema cerrado de SAI hacia una plataforma abierta, escalable y centrada en datos:
+
+\begin{highlightbox}
+\textbf{Quantis Engine} es la evolución natural desde sistemas legacy como SAI. Mientras SAI \textit{registra}, Quantis \textit{predice, alerta y optimiza}.
+\end{highlightbox}
+
+\subsection{Módulos de Implementación}
+
+\subsubsection{1. Dashboards Gerenciales 360°}
+
+Superioridad frente a SAI:
+\begin{itemize}
+    \item \textbf{Visualización en tiempo real:} Ventas, costos y márgenes por sucursal actualizados cada 5 minutos (vs. reportes diarios de SAI)
+    \item \textbf{40+ KPIs especializados:} Ticket promedio, rotación de mesas, eficiencia de personal, comparativo histórico
+    \item \textbf{Acceso multi-dispositivo:} Desde celular, tablet o PC, sin instalación de software propietario
+\end{itemize}
+
+\subsubsection{2. Gestión Multi-Sucursal e Inventario Inteligente}
+
+Capacidades que SAI no ofrece:
+\begin{itemize}
+    \item \textbf{Control de gramaje exacto:} Descuento automático por receta en cada sucursal, sin interrupciones ni errores manuales
+    \item \textbf{Stock unificado:} Visibilidad total de inventario entre todas las ubicaciones, con sugerencias de transferencia automática
+    \item \textbf{Mermas controladas:} Tolerancia configurable por insumo, alerta inmediata si excede parámetros
+\end{itemize}
+
+\subsubsection{3. Data Science \& Alertas Inteligentes}
+
+\begin{successbox}
+\textbf{Motor de reglas Quantis vs. Reportes estáticos SAI:}
+\begin{itemize}[label={\textcolor{successgreen}{\faRobot}}]
+    \item \textbf{Detección de anomalías:} Identifica patrones inusuales en ventas, stock o caja antes de que impacten resultados
+    \item \textbf{Alertas proactivas vía WhatsApp:} Notificaciones instantáneas a gerencia sin necesidad de consultar el sistema
+    \item \textbf{Predicción de demanda:} Algoritmos que anticipan picos de ventas para optimizar preparación y personal
+\end{itemize}
+\end{successbox}
+
+\subsubsection{4. Quantis IA Chat Bot}
+
+Asistente corporativo que elimina la curva de aprendizaje:
+\begin{itemize}
+    \item \textbf{Entrenado con datos de Vaca Fría:} Manuales, procedimientos, recetas y políticas internas
+    \item \textbf{Respuestas inmediatas:} Personal de caja o cocina consulta dudas operativas sin interrumpir a supervisores
+    \item \textbf{Disponibilidad 24/7:} No requiere capacitación extensa como el sistema SAI heredado
+\end{itemize}
+
+\subsubsection{5. Módulos Especializados de Expansión}
+
+Suite complementaria para crecimiento (no disponible en SAI):
+\begin{itemize}
+    \item \textbf{Marketing Inteligente:} Evaluación de campañas, segmentación de clientes, predicción de retención
+    \item \textbf{Gestión de Taller/Cocina:} Interfaz para chefs, control de tiempos de preparación, sugerencias de optimización
+    \item \textbf{Fidelización:} Historial completo de clientes, ciclo de vida comercial, programas de lealtad automatizados
+    \item \textbf{Finanzas Gerenciales:} Cash flow en tiempo real, proyecciones, análisis de rentabilidad por producto
+\end{itemize}
+
+% ============================================
+% IMPACTO OPERATIVO
+% ============================================
+\section{Impacto Operativo y ROI}
+
+\subsection{Transformación desde SAI hacia Quantis}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    % Antes (SAI)
+    \node[draw=alertred, fill=alertred!10, rounded corners, text width=5cm, align=center] at (0,0) {
+        \textbf{\textcolor{alertred}{CON SAI}}\\[0.3cm]
+        \small
+        \faClockO\ Reportes con 24h de retraso\\
+        \faExclamationTriangle\ Mermas detectadas a posteriori\\
+        \faChainBroken\ Sucursales desconectadas\\
+        \faUserTimes\ Alta dependencia de capacitación\\
+        \faMoney\ Costos ocultos por ineficiencia
+    };
+    
+    % Flecha
+    \draw[->, line width=3pt, quantisnavy] (3,0) -- (5,0);
+    \node[above=5pt] at (4,0) {\textcolor{quantisnavy}{\textbf{Migración}}};
+    
+    % Después (Quantis)
+    \node[draw=successgreen, fill=successgreen!10, rounded corners, text width=5cm, align=center] at (8,0) {
+        \textbf{\textcolor{successgreen}{CON QUANTIS}}\\[0.3cm]
+        \small
+        \faLineChart\ Datos en tiempo real\\
+        \faBellO\ Alertas preventivas instantáneas\\
+        \faNetworkWired\ Sucursales sincronizadas\\
+        \faGraduationCap\ Asistente IA integrado\\
+        \faRocket\ Optimización continua automática
+    };
+\end{tikzpicture}
+\end{center}
+
+\subsection{Beneficios Cuantificables (Mes 1-6)}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Indicador} & \textbf{Con SAI} & \textbf{Con Quantis} \\
+\midrule
+\rowcolor{quantiscream}
+Tiempo de cierre diario & 45-60 min & 5-10 min \\
+Detección de mermas & 24-48 horas & Instantánea \\
+\rowcolor{quantiscream}
+Consolidación de reportes & 2 días hábiles & Automático (tiempo real) \\
+Toma de decisiones & Basada en intuición & Basada en datos predictivos \\
+\rowcolor{quantiscream}
+Escalabilidad & Requiere nueva licencia SAI & Ilimitada, cloud nativo \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================
+% INVERSIÓN
+% ============================================
+\section{Inversión y Condiciones}
+
+\subsection{Propuesta Comercial}
+
+\vspace{0.5cm}
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\setlength{\tabcolsep}{15pt}
+\begin{tabular}{>{ \raggedright\arraybackslash }p{4cm} >{\raggedright\arraybackslash}p{6cm} >{\raggedleft\arraybackslash}p{3cm}}
+\toprule
+\rowcolor{quantisnavy}
+\textcolor{white}{\textbf{Concepto}} & \textcolor{white}{\textbf{Detalle}} & \textcolor{white}{\textbf{Inversión}} \\
+\midrule
+\textbf{Quantis Engine} \newline \textit{Full Suite} & 
+Migración desde SAI, dashboards, ERP, Data Science, IA Bot, módulos de expansión &
+\textbf{USD 2.200/mes} \\
+\midrule
+\rowcolor{quantiscream}
+\multicolumn{2}{r}{\textbf{Total en Moneda Nacional (TC oficial):}} & \textbf{Bs equivalente} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Condiciones Comerciales}
+
+\begin{itemize}
+    \item \textbf{Compromiso mínimo:} 24 meses (vs. renovaciones anuales opacas de SAI)
+    \item \textbf{Forma de pago:} Transferencia o depósito, primeros 5 días hábiles del mes
+    \item \textbf{Migración de datos:} Incluye exportación completa desde SAI sin pérdida de información histórica
+    \item \textbf{Capacitación:} 20 horas de entrenamiento incluidas (vs. costos adicionales de certificación SAI)
+    \item \textbf{Soporte:} Dedicado, con SLA de 4 horas de respuesta
+\end{itemize}
+
+\subsection{Garantía de Transición}
+
+\begin{successbox}
+\textbf{Sin riesgo en la migración:}
+\begin{itemize}[label={\textcolor{successgreen}{\faShield}}]
+    \item \textbf{Periodo de paralelismo:} 30 días operando SAI y Quantis simultáneamente para validación
+    \item \textbf{Rollback garantizado:} Si no se cumplen los KPIs de adopción al mes 3, reversión sin costo
+    \item \textbf{Protección de datos:} Contrato de confidencialidad y respaldos automáticos diarios
+\end{itemize}
+\end{successbox}
+
+% ============================================
+% CRONOGRAMA
+% ============================================
+\section{Cronograma de Implementación}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    % Línea de tiempo
+    \draw[quantisnavy, line width=3pt] (0,0) -- (14,0);
+    
+    % Fases
+    \foreach \x/\d/\t/\c in {
+        1/5 días/Preparación/quantisnavy,
+        4.5/1 semana/Migración datos/quantisnavy!70,
+        8/2 semanas/Despliegue/quantisnavy!50,
+        11.5/Continuo/Operación/medgray
+    } {
+        \fill[\c] (\x,0) circle (8pt);
+        \node[above=10pt, align=center, text width=2.5cm] at (\x,0) {\small\textbf{\t}\\\textcolor{medgray}{\d}};
+    }
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\textbf{Fase \arabic*:}, leftmargin=2cm]
+    \item \textbf{Preparación técnica:} Arquitectura de software, exportación de datos SAI, acuerdos legales (5 días hábiles tras aceptación)
+    \item \textbf{Migración de datos:} Traspaso seguro de históricos de ventas, inventarios y clientes desde SAI
+    \item \textbf{Despliegue e integración:} Instalación de módulos prioritarios definidos por gerencia, capacitación del equipo
+    \item \textbf{Operación y optimización:} Soporte continuo, mejoras basadas en uso real, expansión de módulos
+\end{enumerate}
+
+\vspace{1cm}
+
+\noindent
+\begin{minipage}[t]{0.6\textwidth}
+    \textbf{\color{quantisnavy}Quantis Consulting S.R.L.}\\
+    Santa Cruz de la Sierra, Bolivia\\
+    \faPhone\ 78165869 \quad \faPhone\ 77123773\\
+    \faGlobe\ www.quantis.com.bo
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.35\textwidth}
+    \raggedleft
+    \textbf{\color{quantisnavy}Responsable Comercial:}\\
+    Daniel Flores Escobar\\
+    Gerente General\\
+    \faEnvelope\ dflores@quantis.com.bo
+\end{minipage}
+
+\vspace{1cm}
+
+\begin{center}
+\fcolorbox{quantisnavy}{quantiscream}{
+    \parbox{0.9\textwidth}{
+        \centering
+        \textcolor{quantisnavy}{\textbf{DI 0012/26}}\\[0.2cm]
+        \textcolor{medgray}{Propuesta válida por 15 días - Vaca Fría S.R.L. - Quantis Consulting S.R.L.}\\[0.1cm]
+        \textcolor{medgray}{\small Queda prohibida la reproducción total o parcial sin autorización escrita}
+    }
+}
+\end{center}
+
+\end{document}
